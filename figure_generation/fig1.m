@@ -58,7 +58,7 @@ yline(0);
 %% LMAN summary
 
 %list of targeted units and their respective run files
-unitVec = [116,148,187,80,868,127,62,73,168,161,187,168];
+unitVec = [116,148,187,80,868,127,62,73,168,161,187,168,190,18];
 runVec = ["2024-01-16_10687_nCAF_LMAN-X_1_aligned.mat";
     "2024-04-23_10847_LMAN_nCAF_aligned.mat";
     "2024-04-27_10872_LMAN-X_nCAF_2_aligned.mat";
@@ -70,9 +70,11 @@ runVec = ["2024-01-16_10687_nCAF_LMAN-X_1_aligned.mat";
     "2024-02-28_10762_LMAN_nCAF_0_aligned.mat";
     "2024-02-29_10762_LMAN_nCAF_1_aligned.mat";
     "2025-06-11_11301_Post-Advance_LMAN_nCAF_0_aligned.mat";
-    "2025-11-13_Yellow33_Post-Advance_LMAN_BOTM_0_aligned.mat"];
-direction = logical([1,1,1,1,1,1,1,1,0,0,0,0]); %1=up, 0=down
-singleUnit = [0,0,1,0,1,1,0,1,0,0,0,0]; %1=single unit, 0=multiunit
+    "2025-11-13_Yellow33_Post-Advance_LMAN_BOTM_0_aligned.mat";
+    "2024-07-25_10977_LMAN_nCAF_aligned.mat";
+    "2025-01-23_11152_nCAF_aligned.mat"];
+direction = logical([1,1,1,1,1,1,1,1,0,0,0,0,1,1]); %1=up, 0=down
+singleUnit = [0,0,1,0,1,1,0,1,0,0,0,0,0,0]; %1=single unit, 0=multiunit
 
 learnRTot = zeros(numel(unitVec), 1); %learning rates
 confRTot = zeros(numel(unitVec), 2); %CI on learning rates
@@ -82,7 +84,7 @@ confROutside = zeros(numel(unitVec), 2); %CI on learning rates outside
 %compute learning rates for each targeted unit
 for k = 1:numel(unitVec)
     unitI = unitVec(k);
-    load(fullfile('../presorted_data', runVec(k)));
+    load(fullfile('../presorted_data_new', runVec(k)));
     unitSignal = full(unitSigSparse);
 
     %compute learning inside contingent window
@@ -150,14 +152,16 @@ disp("t-value = "+stats.tstat+", p-value = "+p);
 %% nido summary
 
 %list of targeted nido units and their respective run files
-unitVec = [110,256,54,11,221];
+unitVec = [110,256,54,11,221,166,66];
 runVec = ["2025-02-22_11208_Post-Advance_Nido_nCAF_0_aligned.mat";
     "2025-03-22_11238_Nido_nCAF_1_aligned.mat";
     "2025-03-24_11238_Nido_nCAF_0_aligned.mat";
     "2025-06-07_11301_Post-Advance_Nido_nCAF_0_aligned.mat";
-    "2025-03-25_11238_Nido_nCAF_0_aligned.mat"];
-direction = logical([1,1,1,0,1]); %1=up, 0=down
-singleUnit = [1,1,0,1,1]; %1=single unit, 2=multiunit
+    "2025-03-25_11238_Nido_nCAF_0_aligned.mat";
+    "2025-03-26_11238_Nido_nCAF_0_aligned.mat";
+    "2025-06-04_11283_Nido_nCAF_0_aligned.mat"];
+direction = logical([1,1,1,0,1,1,0]); %1=up, 0=down
+singleUnit = [1,1,0,1,1,1,0]; %1=single unit, 2=multiunit
 
 learnRNido = zeros(numel(unitVec), 1);
 confRNido = zeros(numel(unitVec), 2);
@@ -165,7 +169,7 @@ confRNido = zeros(numel(unitVec), 2);
 %compute learning for each target unit
 for k = 1:numel(unitVec)
     unitI = unitVec(k);
-    load(fullfile('../presorted_data', runVec(k)));
+    load(fullfile('../presorted_data_new', runVec(k)));
     unitSignal = full(unitSigSparse);
 
     [learnRNido(k), confRNido(k, :)] = learning_per_neuron(unitSignal(:,:,unitNum==unitI), np_fs, trigDelay, cW, false);
