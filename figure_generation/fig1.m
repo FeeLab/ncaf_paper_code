@@ -152,16 +152,17 @@ disp("t-value = "+stats.tstat+", p-value = "+p);
 %% nido summary
 
 %list of targeted nido units and their respective run files
-unitVec = [110,256,54,11,221,166,66];
-runVec = ["2025-02-22_11208_Post-Advance_Nido_nCAF_0_aligned.mat";
+unitVec = [206,110,256,54,11,221,166,66];
+runVec = ["2025-02-19_11208_Post-Advance_Nidopallium_BOTM_0_aligned.mat";
+    "2025-02-22_11208_Post-Advance_Nido_nCAF_0_aligned.mat";
     "2025-03-22_11238_Nido_nCAF_1_aligned.mat";
     "2025-03-24_11238_Nido_nCAF_0_aligned.mat";
     "2025-06-07_11301_Post-Advance_Nido_nCAF_0_aligned.mat";
     "2025-03-25_11238_Nido_nCAF_0_aligned.mat";
     "2025-03-26_11238_Nido_nCAF_0_aligned.mat";
     "2025-06-04_11283_Nido_nCAF_0_aligned.mat"];
-direction = logical([1,1,1,0,1,1,0]); %1=up, 0=down
-singleUnit = [1,1,0,1,1,1,0]; %1=single unit, 2=multiunit
+direction = logical([1,1,1,1,0,1,1,0]); %1=up, 0=down
+singleUnit = [1,1,1,0,1,1,1,0]; %1=single unit, 2=multiunit
 
 learnRNido = zeros(numel(unitVec), 1);
 confRNido = zeros(numel(unitVec), 2);
