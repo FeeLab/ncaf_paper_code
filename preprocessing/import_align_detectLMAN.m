@@ -15,16 +15,16 @@ addpath('../external/colorcet');
 addpath('../external/dkbsl-matlab_smote-41e4193');
 
 %name of folder containing sorted data outputs
-run_name = '2025-02-18_11208_Post-Advance_LMAN_BOTM_0';
+run_name = '2025-06-16_11301_Post-Advance_LMAN_nCAF-Eligibility_0';
 
 %change this to location of run folder
-file_path = fullfile('/path/to/run/folder', run_name);
+file_path = fullfile('/mnt/feevault/sorting_outputs/', run_name);
 
 catgt_path = fullfile(file_path, 'catgt_outputs');
 ks_path = fullfile(file_path, 'phy_outputs');
 
 %where outputs will be saved
-out_path = fullfile('../preprocessed_outputs/', run_name);
+out_path = fullfile('~/data/song_analysis/', run_name);
 if ~exist(out_path)
     mkdir(out_path)
 end

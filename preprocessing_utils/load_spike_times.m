@@ -1,4 +1,4 @@
-function [tempNum, spikeT, isSingleUnit] = load_spike_times(file_path, daq_fs, np_fs)
+function [tempNum, spikeT] = load_spike_times(file_path, daq_fs, np_fs)
     
     spikesamp = readNPY(fullfile(file_path, 'spike_times.npy'));
     
@@ -9,10 +9,10 @@ function [tempNum, spikeT, isSingleUnit] = load_spike_times(file_path, daq_fs, n
     cId = t.cluster_id;
     
     %load single and multiunit
-    %cGroup = strcmp(t.group, 'good') | strcmp(t.group, 'mua');
+    cGroup = strcmp(t.group, 'good') | strcmp(t.group, 'mua');
 
     %load single unit
-    cGroup = strcmp(t.group, 'good');
+    %cGroup = strcmp(t.group, 'good');
 
     cGood = cId(cGroup);
     if ~isempty(cGood)

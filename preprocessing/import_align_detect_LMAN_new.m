@@ -16,15 +16,15 @@ addpath('../external/colorcet');
 
 % THINGS TO SET
 % Name of the experiment
-run_name = '2025-06-16_11301_Post-Advance_LMAN_nCAF-Eligibility_0';
+run_name = '2024-12-13_11110_LMAN_nCAF';
 % Path to sorting outputs
-file_path = fullfile('/media/feevault-data0-shared/joebob/sorting_outputs/', run_name);
+file_path = fullfile('/mnt/feevault/sorting_outputs/', run_name);
 % Place to save output
 out_path = "../presorted_data_new";
 % Flag on whether to base motif ends, etc. on previous output
 reuse_old_values = false;
 % Flag on whether to save audio
-save_audio = true;
+save_audio = false;
 
 % Define sub-directory paths
 catgt_path = fullfile(file_path, 'catgt_outputs');
@@ -53,7 +53,7 @@ else
     % note that old values are not in the workspace
     old_values_loaded = false;
 
-    cW = 0.12; % Default contingent window
+    cW = 0.1; % Default contingent window
     warning("Contingent window is assumed to be %d ms long.\n"+...
         "Change cW if this is not the case\n", cW*1e3);
 
