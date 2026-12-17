@@ -19,11 +19,12 @@ runVec = ["2024-05-02_10872_LMAN_nCAF_aligned.mat";
     "2025-11-21_Yellow33_Post-Advance_LMAN_Eligibility_0_aligned.mat";
     "2025-11-22_Yellow33_Post-Advance_LMAN_Eligibility_0_aligned.mat";
     "2025-12-10_11384_Post-Advance_LMAN_Eligibility_0_aligned.mat";
-    "2025-12-11_11384_Post-Advance_LMAN_Eligibility_0_aligned.mat"];
+    "2025-12-11_11384_Post-Advance_LMAN_Eligibility_0_aligned.mat";
+    "2025-06-16_11301_Post-Advance_LMAN_nCAF-Eligibility_0_aligned.mat"];
 
 
 for j = 1:numel(runVec)
-    load(fullfile('../presorted_data', runVec(j)));
+    load(fullfile('../presorted_data_new', runVec(j)));
 
     unitSignal = full(unitSigSparse);
         

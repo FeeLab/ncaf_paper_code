@@ -43,7 +43,8 @@ unitVec = [163,165,167,168,170,171,172,...
     33,38,39,41,...
     141,142,144,...
     153,155,156,159,160,161,164,166,167,...
-    151,153,154,155,157,158];
+    151,153,154,155,157,158,...
+    169,170,172,173,174,175];
 runVec = [repmat("2024-05-02_10872_LMAN_nCAF_aligned.mat", 7, 1);
     repmat("2024-05-03_10872_LMAN_nCAF_aligned.mat", 7, 1);
     repmat("2025-11-15_Yellow33_Post-Advance_LMAN_Eligibility_1_aligned.mat", 4, 1);
@@ -52,11 +53,12 @@ runVec = [repmat("2024-05-02_10872_LMAN_nCAF_aligned.mat", 7, 1);
     repmat("2025-11-21_Yellow33_Post-Advance_LMAN_Eligibility_0_aligned.mat", 4, 1);
     repmat("2025-11-22_Yellow33_Post-Advance_LMAN_Eligibility_0_aligned.mat", 3, 1);
     repmat("2025-12-10_11384_Post-Advance_LMAN_Eligibility_0_aligned.mat", 9, 1);
-    repmat("2025-12-11_11384_Post-Advance_LMAN_Eligibility_0_aligned.mat", 6, 1)];
-birdID = [1*ones(14, 1); 2*ones(20, 1); 3*ones(15, 1)]; %unique ID for each bird
+    repmat("2025-12-11_11384_Post-Advance_LMAN_Eligibility_0_aligned.mat", 6, 1);
+    repmat("2025-06-16_11301_Post-Advance_LMAN_nCAF-Eligibility_0_aligned.mat", 6, 1)];
+birdID = [1*ones(14, 1); 2*ones(20, 1); 3*ones(15, 1); 4*ones(6, 1)]; %unique ID for each bird
 
 %load a data file
-load(fullfile('../presorted_data', runVec(end)));
+load(fullfile('../presorted_data_new', runVec(end)));
 
 downR = 60; %downsample to 2 ms time bins
 
@@ -79,7 +81,7 @@ for k = 1:numel(unitVec)
 
     % load dataset if not already
     if ~contains(runVec(k), run_name)
-        load(fullfile('../presorted_data', runVec(k)));
+        load(fullfile('../presorted_data_new', runVec(k)));
         unitSignal = full(unitSigSparse);
     end
 
