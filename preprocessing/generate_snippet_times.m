@@ -2,7 +2,8 @@
 %find
 
 %folder containing catgt raw outputs
-raw_path = fullfile('/media/jodie/auxiliary/', run_name, 'catgt_outputs_raw');
+raw_path = fullfile('/home/jodie/data/analysis/', run_name, 'catgt_outputs_raw');
+catgt_path = fullfile('/mnt/feevault/sorting_outputs/', run_name, 'catgt_outputs');
 
 %folder containing .wav snippet files for this run
 snippet_path = fullfile('/mnt/feevault/neuropixels/bonsai_outputs', run_name(1:10));
@@ -12,7 +13,7 @@ snippet_path = fullfile('/mnt/feevault/neuropixels/bonsai_outputs', run_name(1:1
 chanI = 39;
 
 %number of snippets used for alignment
-Nmax = 1000;
+Nmax = 100;
 
 [audio, daq_sync, trigT, daq_fs, isCatch] = load_nidaq(raw_path);
 [np_sync, np_fs] = extract_np_sync_fast(raw_path);
