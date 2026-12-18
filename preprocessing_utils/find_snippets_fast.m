@@ -24,7 +24,7 @@ function [snipT_aligned, distVals, snipT] = find_snippets_fast(catgt_path, snipp
     %[y, Fs] = audioread(fullfile(snippet_path, snippetFiles(1).name));
 
     
-    endBuff = 0.0014;
+    endBuff = 0.0014; %offset needed to correct for BOTM window width and location of peak within template
 
     tmin = 1;
     Nj = numel(snippetFiles);
