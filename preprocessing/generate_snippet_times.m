@@ -1,5 +1,10 @@
 
-%find
+
+
+
+%run to align snip values for
+run_name = "2024-12-11_11110_LMAN_nCAF";
+load(fullfile('presorted_data_new', strcat(run_name, "_aligned.mat")));
 
 %folder containing catgt raw outputs
 raw_path = fullfile('/home/jodie/data/analysis/', run_name, 'catgt_outputs_raw');
@@ -26,3 +31,6 @@ histogram(snipT_aligned*1000, 100);
 xline(onsetDelay*1000, '--k');
 xline(prctile(snipT_aligned*1000, [2.5, 97.5]), '--r');
 xlabel('time in song (ms)');
+
+
+save(fullfile('presorted_data_new', strcat(run_name, "_aligned.mat")), 'snipDelay', '-append');
